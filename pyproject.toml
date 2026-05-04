@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "langchain-synapsoft"
+version = "0.1.0"
+description = "LangChain integration package for Synap DocuAnalyzer."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Synapsoft" },
+]
+maintainers = [
+  { name = "Synapsoft" },
+]
+dependencies = [
+  "httpx>=0.28,<1",
+  "langchain-core>=1.2,<2",
+  "pydantic>=2.7,<3",
+]
+keywords = ["langchain", "synap", "docuanalyzer", "document-loader", "tool"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/synapsoft-DA/langchain-synapsoft"
+Repository = "https://github.com/synapsoft-DA/langchain-synapsoft"
+Documentation = "https://github.com/synapsoft-DA/langchain-synapsoft/tree/main/docs"
+Issues = "https://github.com/synapsoft-DA/langchain-synapsoft/issues"
+
+[project.scripts]
+synap-docuanalyzer-smoke = "langchain_synapsoft.cli:main"
+
+[project.optional-dependencies]
+dev = [
+  "build>=1.4,<2",
+  "pytest>=9,<10",
+  "pytest-asyncio>=1.0,<2",
+  "respx>=0.22,<1",
+  "ruff>=0.15,<1",
+  "langchain-tests>=1.1,<2",
+  "twine>=6,<7",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["langchain_synapsoft*"]
+
+[tool.setuptools.package-data]
+langchain_synapsoft = ["py.typed"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+  "live_server: exercises the real Synap DocuAnalyzer server and requires credentials",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N"]
