@@ -8,13 +8,13 @@ It exposes a small, focused public surface:
 - `SynapDocuAnalyzerLoader` for converting parsed pages into LangChain `Document` objects
 - `SynapDocuAnalyzerTool` for agent-facing document conversion
 
-The package currently targets the verified upload -> poll -> result flow and is prepared for the 0.1.0 alpha release.
+The package currently targets the verified upload -> poll -> result flow and is available as the 0.1.0 alpha release.
 
-After the 0.1.0 GitHub release is published to PyPI, you can install and integrate this package directly in your own project. Access to a live Synap DocuAnalyzer deployment is managed separately: installing the package does not grant service access, and API keys plus usage quotas are provisioned by Synapsoft.
+You can install and integrate this package directly from PyPI in your own project. Access to a live Synap DocuAnalyzer deployment is managed separately: installing the package does not grant service access, and API keys plus usage quotas are provisioned by Synapsoft.
 
 ## Installation
 
-Install from PyPI after the 0.1.0 release:
+Install from PyPI:
 
 ```bash
 pip install -U langchain-synapsoft
@@ -26,7 +26,7 @@ Install for local development:
 python -m pip install -e ".[dev]"
 ```
 
-This package is intended to be easy to adopt in customer projects. After publication, `pip install` is enough to add the integration client, but using the Synap DocuAnalyzer service itself still requires a separately issued API key and an agreed usage policy from Synapsoft.
+This package is intended to be easy to adopt in customer projects. `pip install` is enough to add the integration client, but using the Synap DocuAnalyzer service itself still requires a separately issued API key and an agreed usage policy from Synapsoft.
 
 ## Environment
 
